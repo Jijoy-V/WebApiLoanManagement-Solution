@@ -1,0 +1,82 @@
+
+using WebApiLoanManagement.Models;
+using WebApiLoanManagement.Repositories;
+using WebApiLoanManagement.Services;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
+using System.Security.Cryptography.Xml;
+using System.Text.Json.Serialization;
+
+namespace WebApiLoanManagement
+{
+    public class Program
+    {
+        public static void Main(string[] args)
+        {
+            var builder = WebApplication.CreateBuilder(args);
+
+            // JSON Format
+            builder.Services.AddControllersWithViews()
+                .AddJsonOptions(options =>
+                {
+                    options.JsonSerializerOptions.PropertyNamingPolicy = null;
+                    options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
+                    options.JsonSerializerOptions.WriteIndented = true;  // Readability
+                });
+
+            // CORS Policy
+            builder.Services.AddCors(options =>
+            {
+                options.AddPolicy("AllowAllOrigin", builder =>
+                {
+                    builder.WithOrigins("http://localhost:4200")
+                    .AllowAnyMethod()
+                    .AllowAnyHeader()
+                    .AllowCredentials();
+                });
+            });
+
+            // Add services to the container.
+            // 1- DbContext and connection string registration as middleware
+            builder.Services.AddDbContext<LoanManagementContext>(options =>
+                options.UseSqlServer(builder.Configuration.GetConnectionString("WebApiDBConnection")));
+
+            // 2- Service and Repository registration as middleware
+            builder.Services.AddScoped<IAdminRepository, AdminRepositoryImpl>();
+            builder.Services.AddScoped<IAdminService, AdminServiceImpl>();
+
+            builder.Services.AddScoped<ICustomerRepository, CustomerRepositoryImpl>();
+            builder.Services.AddScoped<ICustomerService, CustomerServiceImpl>();
+
+            builder.Services.AddScoped<ILoanOfficerRepository, LoanOfficerRepositoryImpl>();
+            builder.Services.AddScoped<ILoanOfficerService, LoanOfficerServiceImpl>();
+
+            builder.Services.AddControllers();
+            // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+            builder.Services.AddEndpointsApiExplorer();
+            builder.Services.AddSwaggerGen();
+
+            var app = builder.Build();
+
+            // Configure the HTTP request pipeline.
+            if (app.Environment.IsDevelopment())
+            {
+                app.UseSwagger();
+                app.UseSwaggerUI();
+            }
+
+            app.UseCors("AllowAllOrigin");
+
+            app.UseHttpsRedirection();
+
+            app.UseAuthentication();
+            app.UseAuthorization();
+
+
+            app.MapControllers();
+
+            app.Run();
+        }
+    }
+}

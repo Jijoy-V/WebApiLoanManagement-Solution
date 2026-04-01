@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37111.16 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebApiLoanManagement", "WebApiLoanManagement\WebApiLoanManagement.csproj", "{BAA2FD42-D487-4180-83C2-9671153D137A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{BAA2FD42-D487-4180-83C2-9671153D137A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BAA2FD42-D487-4180-83C2-9671153D137A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BAA2FD42-D487-4180-83C2-9671153D137A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BAA2FD42-D487-4180-83C2-9671153D137A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {664BAEC5-346C-4235-8F7C-92E57162EE28}
+	EndGlobalSection
+EndGlobal
